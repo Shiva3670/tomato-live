@@ -58,7 +58,9 @@ app.include_router(riders_router)
 app.include_router(tracking_router)
 app.include_router(support_router)
 
-
+@app.api_route("/", methods=["GET", "HEAD"])
+async def root():
+    return {"status": "ok", "service": "Tomato Live API", "health": "/health", "docs": "/docs"}
 @app.get("/health")
 async def health():
     return {"status": "ok"}
